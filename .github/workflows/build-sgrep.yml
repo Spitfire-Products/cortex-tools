@@ -55,7 +55,7 @@ jobs:
           gh release create "sgrep-$V" out/* --title "sgrep $V" --notes "Built from ${{ github.event.inputs.upstream_repo || 'context-dot-dev/sgrep' }} @ $REF on $(date -u +%F)." --target "${{ github.sha }}" || gh release upload "sgrep-$V" out/* --clobber
   build-macos:
     if: ${{ github.event.inputs.targets != 'linux' }}
-    runs-on: macos-14   # arm64; public repo → no billed minutes; uploads onto the existing release (no dependency on the linux job)
+    runs-on: macos-15   # arm64; public repo → no billed minutes; uploads onto the existing release (no dependency on the linux job)
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
